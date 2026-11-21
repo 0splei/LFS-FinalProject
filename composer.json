@@ -63,6 +63,10 @@
         "lint:check": [
             "pint --parallel --test"
         ],
+        "format": [
+            "rector",
+            "pint --parallel"
+        ],
         "ci:check": [
             "Composer\\Config::disableProcessTimeout",
             "npm run check",
