@@ -4,24 +4,25 @@ namespace App\Http\Controllers;
 
 use Auth;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class SessionsController extends Controller
 {
-    public function create() {
+    public function create()
+    {
 
         return view('auth.login');
 
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
 
         $attributes = $request->validate([
             'email' => ['required', 'string', 'email', 'max:255'],
             'password' => ['required', 'string', 'min:8', 'max:255'],
         ]);
 
-        if (!Auth::attempt($attributes)) {
+        if (! Auth::attempt($attributes)) {
 
             return back()
                 ->withErrors(['password' => 'We were unable to authenticate using the provided credentials.'])
@@ -34,7 +35,8 @@ class SessionsController extends Controller
 
     }
 
-    public function destroy() {
+    public function destroy()
+    {
 
         Auth::logout();
 
