@@ -58,7 +58,14 @@
         <!-- modal -->
 
         <x-modal name="create-idea" title="New Idea">
-            <form x-data="{status: 'pending'}" method="POST" action="{{ route('idea.store') }}">
+            <form
+                x-data="{
+                    status: 'pending',
+                    newLink: '',
+                    links: [],
+                }"
+                method="POST"
+                action="{{ route('idea.store') }}">
                 @csrf
 
                 <div class="space-y-6">
@@ -98,6 +105,50 @@
                         type="textarea"
                         placeholder="Describe your idea..."
                     />
+
+                    <div>
+                        <fieldset class="space-y-3">
+                            <legend class="label">Links</legend>
+
+                            <template x-for="(link, index) in links" :key="link">
+                                <div class="flex gap-x-2 items-center">
+                                    <input name="links[]" x-model="link" class="input">
+
+                                    <button
+                                        type="button"
+                                        @click="links.splice(index, 1)"
+                                        aria-label="Remove a link"
+                                        class="form-muted-icon"
+                                    >
+                                        <x-icons.close/>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <div class="flex gap-x-2 items-center">
+                                <input
+                                    x-model="newLink"
+                                    type="url"
+                                    id="new-link"
+                                    data-test="new-link"
+                                    placeholder="http://c3.com.sv"
+                                    autocomplete="url"
+                                    class="input flex-1"
+                                    spellcheck="false"
+                                >
+                                <button
+                                    type="button"
+                                    @click="links.push(newLink.trim()); newLink = ''"
+                                    data-test="submit-new-link-button"
+                                    :disabled="newLink.trim().length === 0"
+                                    aria-label="Add a new link"
+                                    class="form-muted-icon"
+                                >
+                                    <x-icons.close class="rotate-45"/>
+                                </button>
+                            </div>
+                        </fieldset>
+                    </div>
 
                     <div class="flex justify-end gap-x-5">
                         <button type="button" @click="$dispatch('close-modal')">Cancel</button>
