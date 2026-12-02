@@ -14,14 +14,20 @@ it('creates a new idea', function () {
         ->click('@submit-new-link-button')
         ->fill('@new-link', 'http://copa.c3.com.sv')
         ->click('@submit-new-link-button')
+        ->fill('@new-step', 'Step 1')
+        ->click('@submit-new-step-button')
+        ->fill('@new-step', 'Step 2')
+        ->click('@submit-new-step-button')
         ->click('Create')
         ->assertPathIs('/ideas');
 
-    expect($user->ideas()->first())->toMatchArray([
+    expect($idea = $user->ideas()->first())->toMatchArray([
         'title' => 'Some example Title',
         'status' => 'completed',
         'description' => 'An example description',
         'links' => ['http://c3.com.sv', 'http://copa.c3.com.sv'],
     ]);
+
+    expect($idea->steps)->toHaveCount(2);
 
 });
