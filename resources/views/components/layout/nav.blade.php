@@ -8,6 +8,9 @@
 
         <div class="flex gap-x-5">
             @auth
+
+                <a href="{{ route('profile.edit') }}">Edit Profile</a>
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     @method('DELETE')

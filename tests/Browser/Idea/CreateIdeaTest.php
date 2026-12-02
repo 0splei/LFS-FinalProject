@@ -20,7 +20,7 @@ it('creates a new idea', function () {
         ->fill('@new-step', 'Step 2')
         ->click('@submit-new-step-button')
         ->click('Create')
-        ->assertPathIs('/ideas');
+        ->assertPathIs('/');
 
     expect($idea = $user->ideas()->first())->toMatchArray([
         'title' => 'Some example Title',
