@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Actions\CreateIdea;
 use App\Actions\UpdateIdea;
 use App\Http\Requests\IdeaRequest;
-use App\Http\Requests\UpdateIdeaRequest;
 use App\IdeaStatus;
 use App\Models\Idea;
 use Auth;

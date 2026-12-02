@@ -9,7 +9,7 @@ use App\Models\User;
 
 class IdeaPolicy
 {
-    public function workWith (User $user, Idea $idea): bool
+    public function workWith(User $user, Idea $idea): bool
     {
         return $idea->user->is($user);
     }
